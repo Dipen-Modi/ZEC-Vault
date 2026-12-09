@@ -1,0 +1,2 @@
+# ZEC-Vault
+.
