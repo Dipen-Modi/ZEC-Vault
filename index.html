@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة بيانات الدخول المدرسية (LMS &amp; Alef) | مجمع زايد التعليمي – الرقايب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy-950: #111D36;
+    --navy-900: #172946;
+    --navy-800: #243D63;
+    --navy-700: #354F7D;
+    --gold-600: #87704B;
+    --gold-500: #B69B66;
+    --gold-400: #C2A571;
+    --gold-200: #F2DEB0;
+    --pearl-bg: #F3EEE6;
+    --pearl-card: #FFFEFA;
+    --pearl-soft: #F7F9FC;
+    --border-soft: #D7DFED;
+    --border-gold: #DCCBA8;
+    --text-dark: #18263D;
+    --text-muted: #5A6982;
+    --success-bg: #E8F5E9;
+    --success-fg: #1B6B2F;
+    --danger-bg: #FFF1F2;
+    --danger-fg: #A7192E;
+  }
+
+  body {
+    font-family: 'Tajawal', Arial, sans-serif;
+    color: var(--text-dark);
+    background:
+      radial-gradient(ellipse at 3% 10%, #DDE4F5 0%, transparent 48%),
+      radial-gradient(ellipse at 97% 20%, #F4E8DD 0%, transparent 38%),
+      linear-gradient(145deg, #F1F4FA, #FCFAF5);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(38, 62, 105, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 62, 105, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(115deg, var(--navy-950), #283F65);
+    border-bottom: 3px solid var(--gold-400);
+    box-shadow: 0 6px 22px rgba(21, 38, 67, 0.16);
+    position: relative;
+    z-index: 10;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gold-400);
+    box-shadow: 0 2px 10px rgba(16, 29, 54, 0.22);
+    flex-shrink: 0;
+  }
+  .logo-svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .logo-calligraphy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .logo-calligraphy .ar-name {
+    font-size: 0.92rem;
+    font-weight: 900;
+    color: var(--navy-800);
+    letter-spacing: -0.2px;
+  }
+  .logo-calligraphy .en-name {
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: var(--gold-600);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .header-text h1 {
+    color: #FFFFFF;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .header-text p {
+    color: #C6D2E7;
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+  .lang-btn {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1.5px solid #DDC393;
+    color: #F5E7CB;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .lang-btn:hover {
+    background: #DDC393;
+    color: #14243F;
+  }
+
+  /* Hero */
+  .hero {
+    max-width: 960px;
+    margin: 24px auto 14px;
+    padding: 0 24px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .eyebrow {
+    color: #9C7944;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .hero h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    color: var(--navy-800);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .hero-intro {
+    max-width: 720px;
+    margin: 8px auto 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  /* Boarding Pass Lookup Card */
+  .search-wrap {
+    max-width: 1020px;
+    width: 100%;
+    margin: 18px auto 28px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 5;
+  }
+  .boarding-pass {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 190px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 24px 64px rgba(22, 47, 84, 0.14), 0 2px 4px rgba(20, 42, 74, 0.05);
+    outline: 1px solid #E0E5EF;
+    position: relative;
+    overflow: hidden;
+  }
+  .ticket-rail {
+    background: linear-gradient(180deg, #B49867, #87704B);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ticket-rail span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .ticket-main {
+    padding: 26px 32px 22px;
+    background: linear-gradient(135deg, #FFFFFF 75%, #F1F4FA);
+    min-width: 0;
+  }
+  .ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .ticket-kicker {
+    color: #967449;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .search-title {
+    color: var(--navy-800);
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .ticket-class {
+    text-align: end;
+    flex-shrink: 0;
+  }
+  .ticket-class span {
+    font-size: 0.68rem;
+    color: #788296;
+    display: block;
+  }
+  .ticket-class strong {
+    font-size: 0.82rem;
+    color: var(--navy-800);
+    font-weight: 800;
+  }
+  .search-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin: 10px 0 18px;
+  }
+  .ticket-field-label {
+    display: block;
+    font-weight: 700;
+    color: #344D78;
+    font-size: 0.82rem;
+  }
+  .ticket-input-row {
+    display: flex;
+    align-items: center;
+    direction: ltr;
+    border-bottom: 2px solid #A9B8D1;
+    margin-top: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ticket-input-row:focus-within {
+    border-color: #B99A60;
+    box-shadow: 0 3px 0 rgba(185, 154, 96, 0.2);
+  }
+  .id-input {
+    width: 100%;
+    height: 50px;
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #213759;
+    letter-spacing: 0.6px;
+    text-align: left;
+  }
+  .id-input:focus { outline: none; }
+  .id-input::placeholder {
+    color: #8A94A7;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+  .id-mark {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--navy-800);
+    border: 1px solid #CBD2E1;
+    background: #F1F4FA;
+    border-radius: 5px;
+    padding: 5px 8px;
+    margin-inline-start: 10px;
+    white-space: nowrap;
+  }
+  .id-hint {
+    font-size: 0.78rem;
+    color: #6B778E;
+    margin-top: 8px;
+  }
+  .ticket-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .ticket-route > div > span {
+    font-size: 0.7rem;
+    color: #788499;
+    display: block;
+  }
+  .ticket-route strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--navy-800);
+    margin-top: 2px;
+  }
+  .ticket-route small {
+    display: block;
+    font-size: 0.74rem;
+    color: #6B778E;
+  }
+  .ticket-route > div:last-child { text-align: end; }
+  .flight-path {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #B09562;
+    max-width: 260px;
+  }
+  .flight-path i {
+    flex: 1;
+    border-top: 2px dotted #C9B58E;
+  }
+  .btn-search {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(115deg, #365481, #203857);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(36, 61, 99, 0.16);
+    transition: all 0.2s;
+  }
+  .btn-search:hover:not(:disabled) {
+    background: linear-gradient(115deg, #29446F, #162B49);
+    transform: translateY(-1px);
+  }
+  .btn-search:disabled { opacity: 0.65; cursor: wait; }
+
+  .error-msg {
+    display: none;
+    background: var(--danger-bg);
+    border: 1.5px solid #E8ACB4;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--danger-fg);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .ticket-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 0.76rem;
+    color: #66738B;
+  }
+  .mini-seal {
+    background: #F9F4E9;
+    color: #8B7248;
+    border: 1px solid #DDCFAF;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Stub */
+  .ticket-stub {
+    background: linear-gradient(150deg, #3C547F, #243D63 60%, #1B3050);
+    color: #EFDBAF;
+    border-inline-start: 2px dashed rgba(232, 216, 176, 0.65);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    padding: 24px 16px 18px;
+    text-align: center;
+  }
+  .ticket-stub::before, .ticket-stub::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: #F3F5F8;
+    border-radius: 50%;
+    inset-inline-start: -14px;
+  }
+  .ticket-stub::before { top: -13px; }
+  .ticket-stub::after { bottom: -13px; }
+  .stub-meta span {
+    color: #EEDDB8;
+    font-size: 0.66rem;
+    display: block;
+    letter-spacing: 1px;
+  }
+  .stub-meta strong {
+    display: block;
+    color: #FFFFFF;
+    font-family: monospace;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .stub-message {
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.65;
+    color: #FBF5E8;
+  }
+  .ticket-barcode {
+    height: 26px;
+    width: 120px;
+    opacity: 0.75;
+    background: repeating-linear-gradient(90deg, #F0E1C2 0 2px, transparent 2px 4px, #F0E1C2 4px 5px, transparent 5px 8px, #F0E1C2 8px 12px, transparent 12px 14px, #F0E1C2 14px 15px, transparent 15px 19px);
+  }
+  .stub-year {
+    font-family: monospace;
+    letter-spacing: 2px;
+    font-size: 0.68rem;
+    color: #E2E8F4;
+  }
+
+  /* Credentials Result View */
+  .result-wrap {
+    max-width: 1020px;
+    width: 100%;
+    margin: 22px auto 48px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 5;
+    display: none;
+  }
+  .result-wrap.show {
+    display: block;
+    animation: fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .student-banner {
+    background: linear-gradient(120deg, #172946, #354F7D);
+    border-inline-start: 7px solid #C5A773;
+    border-radius: 18px 18px 0 0;
+    padding: 24px 28px;
+    color: #FFFFFF;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .student-banner .sb-school {
+    color: #F0D9AA;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .student-banner h2 {
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .student-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .spill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(223, 202, 161, 0.4);
+    border-radius: 20px;
+    padding: 4px 13px;
+    font-size: 0.8rem;
+    color: #F9EDCF;
+    font-weight: 700;
+  }
+  .banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-action {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s;
+  }
+  .btn-pdf {
+    background: linear-gradient(120deg, #C2A571, #9E804C);
+    color: #111D36;
+    border: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+  .btn-pdf:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-reset {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(242, 222, 176, 0.55);
+  }
+  .btn-reset:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* Two Platform Cards Grid */
+  .cards-container {
+    background: #FFFFFF;
+    border: 1px solid #CDD6E6;
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    padding: 26px;
+    box-shadow: 0 20px 55px rgba(24, 50, 82, 0.1);
+  }
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .plat-card {
+    border: 2px dashed #B9C7DD;
+    border-radius: 16px;
+    background: #FAFBFD;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .plat-card.lms-card { border-top: 5px solid #243D63; }
+  .plat-card.alef-card { border-top: 5px solid #B69B66; }
+
+  .plat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E1E7F0;
+    margin-bottom: 16px;
+  }
+  .plat-title-group h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--navy-800);
+  }
+  .plat-title-group a {
+    font-size: 0.78rem;
+    color: #365481;
+    font-weight: 700;
+    text-decoration: none;
+    direction: ltr;
+    display: inline-block;
+    margin-top: 2px;
+  }
+  .plat-title-group a:hover { text-decoration: underline; }
+  .plat-badge {
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .badge-lms { background: #E3ECF8; color: #172946; }
+  .badge-alef { background: #F7EFE0; color: #7A5C29; }
+
+  .cred-field {
+    background: #FFFFFF;
+    border: 1px solid #D9E1EE;
+    border-radius: 11px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+  }
+  .cred-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #5A6982;
+    margin-bottom: 5px;
+    display: block;
+  }
+  .cred-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    direction: ltr;
+  }
+  .cred-val {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #111D36;
+    word-break: break-all;
+    user-select: all;
+  }
+  .cred-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid #CBD5E4;
+    background: #F3F6FB;
+    color: #243D63;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { background: #E4ECF8; border-color: #9FB1CE; }
+  .icon-btn.copied {
+    background: var(--success-bg);
+    color: var(--success-fg);
+    border-color: #A5D6A7;
+  }
+
+  .btn-portal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 8px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+  }
+  .btn-portal-lms {
+    background: #243D63;
+    color: #FFFFFF;
+  }
+  .btn-portal-lms:hover { background: #162946; }
+  .btn-portal-alef {
+    background: linear-gradient(120deg, #B69B66, #8F7343);
+    color: #FFFFFF;
+  }
+  .btn-portal-alef:hover { filter: brightness(0.95); }
+
+  .unavailable-box {
+    padding: 26px 16px;
+    text-align: center;
+    color: #6B778E;
+    background: #F4F6FA;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  /* Hidden Print/PDF Slip Template matching reference image_29ffc5.png */
+  .pdf-stage {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 1020px;
+    background: #FFFFFF;
+    padding: 28px;
+    color: #111111;
+    font-family: 'Tajawal', Arial, sans-serif;
+    direction: ltr;
+  }
+  .pdf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .pdf-slip {
+    border: 2px dashed #333333;
+    border-radius: 18px;
+    padding: 22px 24px 18px;
+    background: #FFFFFF;
+    position: relative;
+  }
+  .pdf-slip-head {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .pdf-slip-head h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #111111;
+  }
+  .pdf-slip-head p {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #333333;
+    margin-top: 3px;
+  }
+  .pdf-row {
+    background: #F1F2F4;
+    border-radius: 7px;
+    padding: 8px 14px;
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .pdf-row span {
+    font-size: 0.82rem;
+    color: #444444;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pdf-row strong {
+    font-size: 0.9rem;
+    color: #000000;
+    font-weight: 800;
+    text-align: right;
+    word-break: break-all;
+  }
+  .pdf-num {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid #222222;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-left: auto;
+    margin-top: 8px;
+  }
+
+  .page-footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 18px 24px 26px;
+    color: #5A6982;
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 780px) {
+    .boarding-pass { grid-template-columns: 32px minmax(0, 1fr); }
+    .ticket-stub {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      padding: 14px 18px;
+      border-inline-start: 0;
+      border-top: 2px dashed rgba(232, 216, 176, 0.65);
+    }
+    .ticket-stub::before { top: -14px; inset-inline-start: -13px; }
+    .ticket-stub::after { top: -14px; bottom: auto; inset-inline-start: auto; inset-inline-end: -13px; }
+    .ticket-barcode, .stub-year, .stub-message { display: none; }
+    .platform-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    .header-inner { padding: 10px 14px; }
+    .logo-calligraphy .en-name, .header-text { display: none; }
+    .ticket-main { padding: 20px 16px; }
+    .cards-container { padding: 16px; }
+    .student-banner { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="logo-badge" aria-label="Zayed Educational Complex Al Ragayeb">
+        <!-- Ultra-lightweight (<1 KB) Pure Geometric UAE/ZEC Emblem SVG -->
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" stroke="#243D63" stroke-width="3" fill="#F9F5EC"/>
+          <polygon points="32,9 51,20 51,44 32,55 13,44 13,20" stroke="#B69B66" stroke-width="1.8" fill="none"/>
+          <path d="M21 24H43L23 40H43" stroke="#243D63" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="16" r="2.3" fill="#B69B66"/>
+          <circle cx="32" cy="48" r="2.3" fill="#B69B66"/>
+        </svg>
+        <div class="logo-calligraphy">
+          <span class="ar-name">مجمع زايد التعليمي – الرقايب</span>
+          <span class="en-name">Zayed Educational Complex · Al Ragayeb</span>
+        </div>
+      </div>
+      <div class="header-text">
+        <h1 id="hTitle">بوابة بيانات الدخول المدرسية الموحدة</h1>
+        <p id="hSub">منصة التعلم الذكي (LMS) ومنصة ألف (Alef) · الحلقة الثانية والثالثة</p>
+      </div>
+    </div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+  </div>
+</header>
+
+<section class="hero" id="heroSection">
+  <p class="eyebrow" id="eyebrow">العام الدراسي 2026–2027 · خدمات الطلبة وأولياء الأمور</p>
+  <h2 id="heroTitle">بوابة الوصول السريع لمنصتي LMS وألف</h2>
+  <p class="hero-intro" id="heroIntro">أدخل الرقم التعريفي للطالب أو البريد الإلكتروني المدرسي (LMS أو Alef) للحصول فوراً على اسم المستخدم وكلمة المرور ونسخها أو تحميلها بصيغة PDF.</p>
+</section>
+
+<div class="search-wrap" id="searchWrap">
+  <section class="boarding-pass" aria-labelledby="sTitle">
+    <div class="ticket-rail"><span id="railText">بطاقة الدخول</span></div>
+    <div class="ticket-main">
+      <div class="ticket-heading">
+        <div>
+          <span class="ticket-kicker" id="kickerText">الاستعلام الفوري عن الحسابات</span>
+          <h3 class="search-title" id="sTitle">بيانات الدخول إلى المنصات التعليمية</h3>
+        </div>
+        <div class="ticket-class">
+          <span id="cycleLabel">المجمع</span>
+          <strong id="cycleVal">الرقايب · C2 / C3</strong>
+        </div>
+      </div>
+
+      <p class="search-subtitle" id="sSubtitle">يمكن للطالب أو ولي الأمر إدخال أي من البيانات التالية: رقم الطالب، أو بريد منصة ألف، أو بريد منصة LMS.</p>
+
+      <label class="ticket-field-label" for="lookupInput" id="inputLabel">رقم الطالب أو البريد الإلكتروني (Alef / LMS)</label>
+      <div class="ticket-input-row">
+        <input
+          class="id-input"
+          type="text"
+          id="lookupInput"
+          placeholder="2016023401  or  stum2016023401@moe.sch.ae"
+          autocomplete="off"
+          spellcheck="false"
+          onkeydown="if(event.key==='Enter') lookupCredentials()"
+        >
+        <span class="id-mark" aria-hidden="true">ID / EMAIL</span>
+      </div>
+      <p class="id-hint" id="inputHint">مثال: 2016023401 أو 2016023401@alefedu.net أو stum2016023401@moe.sch.ae</p>
+
+      <div class="ticket-route">
+        <div>
+          <span id="plat1Lbl">المنصة الأولى</span>
+          <strong>MoE LMS</strong>
+          <small>lms.moe.gov.ae</small>
+        </div>
+        <div class="flight-path" aria-hidden="true">
+          <i></i>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <i></i>
+        </div>
+        <div>
+          <span id="plat2Lbl">المنصة الثانية</span>
+          <strong>Alef Platform</strong>
+          <small>sso.alefed.com</small>
+        </div>
+      </div>
+
+      <button class="btn-search" id="btnSearch" onclick="lookupCredentials()">عرض بيانات الدخول ←</button>
+      <div class="error-msg" role="alert" id="errorMsg"></div>
+
+      <div class="ticket-bottom">
+        <span id="bottomNote">يرجى الحفاظ على سرية كلمة المرور وعدم مشاركتها مع الآخرين.</span>
+        <span class="mini-seal" id="sealText">ZEC · 6009</span>
+      </div>
+    </div>
+
+    <aside class="ticket-stub">
+      <div class="stub-meta">
+        <span id="stubSchoolLbl">المدرسة</span>
+        <strong>ZEC-6009</strong>
+      </div>
+      <div class="stub-message" id="stubMsg">بالميثاق<br>نبلغ الآفاق</div>
+      <div class="stub-meta">
+        <span id="stubPlatLbl">المنصات</span>
+        <strong>LMS + ALEF</strong>
+      </div>
+      <div class="ticket-barcode" aria-hidden="true"></div>
+      <small class="stub-year">2026 — 2027</small>
+    </aside>
+  </section>
+</div>
+
+<!-- Results Section -->
+<div class="result-wrap" id="resultWrap">
+  <div class="student-banner">
+    <div>
+      <div class="sb-school" id="resSchool">مجمع زايد التعليمي – الرقايب | الحلقة الثانية والثالثة</div>
+      <h2 id="resStudentName">—</h2>
+      <div class="student-pills">
+        <span class="spill" id="pillId">ID: —</span>
+        <span class="spill" id="pillGrade">Grade: —</span>
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button class="btn-action btn-pdf" id="btnPdf" onclick="downloadPdfSlip()">📄 تحميل بطاقة الدخول PDF</button>
+      <button class="btn-action btn-reset" id="btnBack" onclick="resetSearch()">بحث جديد</button>
+    </div>
+  </div>
+
+  <div class="cards-container">
+    <div class="platform-grid" id="platformGrid"></div>
+  </div>
+</div>
+
+<!-- Hidden Print Stage for PDF Generation (Matches image_29ffc5.png) -->
+<div class="pdf-stage" id="pdfStage" aria-hidden="true">
+  <div class="pdf-grid" id="pdfGrid"></div>
+</div>
+
+<footer class="page-footer" id="footerText">مجمع زايد التعليمي – الرقايب، عجمان · بوابة بيانات الدخول المدرسية الموحدة</footer>
+
+<script>
+  let lang = 'ar';
+  let currentStudent = null;
+  let revealed = { lms: false, alef: false };
+
+  const I18N = {
+    ar: {
+      dir: 'rtl',
+      langBtn: 'English',
+      hTitle: 'بوابة بيانات الدخول المدرسية الموحدة',
+      hSub: 'منصة التعلم الذكي (LMS) ومنصة ألف (Alef) · الحلقة الثانية والثالثة',
+      eyebrow: 'العام الدراسي 2026–2027 · خدمات الطلبة وأولياء الأمور',
+      heroTitle: 'بوابة الوصول السريع لمنصتي LMS وألف',
+      heroIntro: 'أدخل الرقم التعريفي للطالب أو البريد الإلكتروني المدرسي (LMS أو Alef) للحصول فوراً على اسم المستخدم وكلمة المرور ونسخها أو تحميلها بصيغة PDF.',
+      railText: 'بطاقة الدخول',
+      kickerText: 'الاستعلام الفوري عن الحسابات',
+      sTitle: 'بيانات الدخول إلى المنصات التعليمية',
+      cycleLabel: 'المجمع',
+      cycleVal: 'الرقايب · C2 / C3',
+      sSubtitle: 'يمكن للطالب أو ولي الأمر إدخال أي من البيانات التالية: رقم الطالب، أو بريد منصة ألف، أو بريد منصة LMS.',
+      inputLabel: 'رقم الطالب أو البريد الإلكتروني (Alef / LMS)',
+      inputHint: 'مثال: 2016023401 أو 2016023401@alefedu.net أو stum2016023401@moe.sch.ae',
+      plat1Lbl: 'المنصة الأولى',
+      plat2Lbl: 'المنصة الثانية',
+      btnSearch: 'عرض بيانات الدخول ←',
+      btnSearching: 'جاري التحقق...',
+      bottomNote: 'يرجى الحفاظ على سرية كلمة المرور وعدم مشاركتها مع الآخرين.',
+      stubSchoolLbl: 'المدرسة',
+      stubMsg: 'بالميثاق<br>نبلغ الآفاق',
+      stubPlatLbl: 'المنصات',
+      resSchool: 'مجمع زايد التعليمي – الرقايب | الحلقة الثانية والثالثة',
+      btnPdf: '📄 تحميل بطاقة الدخول PDF',
+      btnBack: 'بحث جديد',
+      footerText: 'مجمع زايد التعليمي – الرقايب، عجمان · بوابة بيانات الدخول المدرسية الموحدة',
+      errEmpty: '⚠️ يرجى إدخال رقم الطالب أو البريد الإلكتروني أولاً.',
+      errInvalid: '⚠️ صيغة الرقم أو البريد الإلكتروني غير صحيحة.',
+      errNotFound: '⚠️ لم يتم العثور على بيانات مطابقة. يرجى التأكد من رقم الطالب أو التواصل مع إدارة المدرسة.',
+      errServer: '⚠️ تعذر الاتصال بالخادم حالياً. يرجى المحاولة مرة أخرى.',
+      lmsTitle: 'منصة التعلم الذكي (LMS)',
+      alefTitle: 'منصة ألف التعليمية (Alef)',
+      emailLbl: 'البريد الإلكتروني / اسم المستخدم',
+      passLbl: 'كلمة المرور',
+      copy: 'نسخ',
+      copied: 'تم النسخ ✓',
+      show: 'إظهار',
+      hide: 'إخفاء',
+      openLms: 'الدخول إلى منصة LMS ↗',
+      openAlef: 'الدخول إلى منصة ألف ↗',
+      notAssigned: 'بيانات هذا الحساب غير متوفرة حالياً في قاعدة البيانات.',
+      idPrefix: 'الرقم التعريفي: ',
+      gradePrefix: 'الصف والشعبة: ',
+    },
+    en: {
+      dir: 'ltr',
+      langBtn: 'العربية',
+      hTitle: 'Unified Student Credentials Portal',
+      hSub: 'MoE LMS & Alef Platform · Zayed Educational Complex – Al Ragayeb',
+      eyebrow: 'Academic Year 2026–2027 · Student & Parent Access',
+      heroTitle: 'Instant Access to LMS & Alef Accounts',
+      heroIntro: 'Enter your Student ID, Alef email, or LMS email to view your login credentials, copy them in one click, or download a printable PDF slip.',
+      railText: 'ACCESS PASS',
+      kickerText: 'INSTANT CREDENTIAL LOOKUP',
+      sTitle: 'School Learning Platforms Vault',
+      cycleLabel: 'COMPLEX',
+      cycleVal: 'Al Ragayeb · C2 / C3',
+      sSubtitle: 'Students or parents can enter any one of: Student ID, Alef Email, or MoE LMS Email.',
+      inputLabel: 'Student ID or School Email (Alef / LMS)',
+      inputHint: 'Example: 2016023401 or 2016023401@alefedu.net or stum2016023401@moe.sch.ae',
+      plat1Lbl: 'PLATFORM 01',
+      plat2Lbl: 'PLATFORM 02',
+      btnSearch: 'View Login Credentials →',
+      btnSearching: 'Checking...',
+      bottomNote: 'Keep your passwords private and do not share them with others.',
+      stubSchoolLbl: 'SCHOOL',
+      stubMsg: 'With the Charter<br>We Reach Horizons',
+      stubPlatLbl: 'PLATFORMS',
+      resSchool: 'Zayed Educational Complex – Al Ragayeb | Cycle 2 & 3',
+      btnPdf: '📄 Download PDF Card',
+      btnBack: 'New Search',
+      footerText: 'Zayed Educational Complex – Al Ragayeb, Ajman · Unified Student Credentials Vault',
+      errEmpty: '⚠️ Please enter a Student ID or school email first.',
+      errInvalid: '⚠️ Invalid Student ID or email format.',
+      errNotFound: '⚠️ No student record found. Please verify the ID or contact school administration.',
+      errServer: '⚠️ Server connection failed. Please try again.',
+      lmsTitle: 'MoE LMS Platform',
+      alefTitle: 'Alef Education Platform',
+      emailLbl: 'Email / Username',
+      passLbl: 'Password',
+      copy: 'Copy',
+      copied: 'Copied ✓',
+      show: 'Show',
+      hide: 'Hide',
+      openLms: 'Open LMS Portal ↗',
+      openAlef: 'Open Alef Portal ↗',
+      notAssigned: 'Credentials for this platform are not currently assigned in the database.',
+      idPrefix: 'Student ID: ',
+      gradePrefix: 'Grade & Section: ',
+    }
+  };
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    applyLanguage();
+    if (currentStudent) renderCards();
+  }
+
+  function applyLanguage() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    const ids = [
+      'langBtn', 'hTitle', 'hSub', 'eyebrow', 'heroTitle', 'heroIntro',
+      'railText', 'kickerText', 'sTitle', 'cycleLabel', 'cycleVal',
+      'sSubtitle', 'inputLabel', 'inputHint', 'plat1Lbl', 'plat2Lbl',
+      'btnSearch', 'bottomNote', 'stubSchoolLbl', 'stubPlatLbl',
+      'resSchool', 'btnPdf', 'btnBack', 'footerText'
+    ];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t[id];
+    });
+    document.getElementById('stubMsg').innerHTML = t.stubMsg;
+    if (currentStudent) {
+      document.getElementById('pillId').textContent = t.idPrefix + currentStudent.student_id;
+      const gText = [currentStudent.grade ? ('G' + currentStudent.grade) : '', currentStudent.section].filter(Boolean).join(' · ') || '—';
+      document.getElementById('pillGrade').textContent = t.gradePrefix + gText;
+    }
+  }
+
+  function showError(msg) {
+    const box = document.getElementById('errorMsg');
+    box.textContent = msg;
+    box.style.display = 'block';
+  }
+
+  function hideError() {
+    document.getElementById('errorMsg').style.display = 'none';
+  }
+
+  async function lookupCredentials() {
+    const t = I18N[lang];
+    hideError();
+    const identifier = document.getElementById('lookupInput').value.trim();
+    if (!identifier) {
+      showError(t.errEmpty);
+      return;
+    }
+
+    const btn = document.getElementById('btnSearch');
+    btn.disabled = true;
+    btn.textContent = t.btnSearching;
+
+    try {
+      const res = await fetch('/api/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier })
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        if (data.error === 'INVALID_INPUT') showError(t.errInvalid);
+        else if (data.error === 'NOT_FOUND') showError(t.errNotFound);
+        else showError(t.errServer);
+        return;
+      }
+
+      currentStudent = data.student;
+      revealed = { lms: false, alef: false };
+
+      document.getElementById('resStudentName').textContent = currentStudent.full_name_en || currentStudent.student_id;
+      document.getElementById('pillId').textContent = t.idPrefix + currentStudent.student_id;
+      const gText = [currentStudent.grade ? ('Grade ' + currentStudent.grade) : '', currentStudent.section].filter(Boolean).join(' · ') || '—';
+      document.getElementById('pillGrade').textContent = t.gradePrefix + gText;
+
+      renderCards();
+
+      document.getElementById('heroSection').style.display = 'none';
+      document.getElementById('searchWrap').style.display = 'none';
+      document.getElementById('resultWrap').classList.add('show');
+    } catch (e) {
+      showError(t.errServer);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = I18N[lang].btnSearch;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function maskPass(pass) {
+    return '•'.repeat(Math.max(8, String(pass || '').length));
+  }
+
+  function renderCards() {
+    const t = I18N[lang];
+    const s = currentStudent;
+    const grid = document.getElementById('platformGrid');
+
+    const lmsHtml = s.lms && s.lms.available
+      ? `
+        <div>
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <h3>${t.lmsTitle}</h3>
+              <a href="https://lms.moe.gov.ae/" target="_blank" rel="noopener">https://lms.moe.gov.ae/</a>
+            </div>
+            <span class="plat-badge badge-lms">LMS</span>
+          </div>
+
+          <div class="cred-field">
+            <span class="cred-label">${t.emailLbl}</span>
+            <div class="cred-row">
+              <span class="cred-val" id="lmsEmailVal">${escapeHtml(s.lms.email)}</span>
+              <div class="cred-actions">
+                <button class="icon-btn" onclick="copyText('${escapeHtml(s.lms.email)}', this)">${t.copy}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-field">
+            <span class="cred-label">${t.passLbl}</span>
+            <div class="cred-row">
+              <span class="cred-val" id="lmsPassVal">${revealed.lms ? escapeHtml(s.lms.password) : maskPass(s.lms.password)}</span>
+              <div class="cred-actions">
+                <button class="icon-btn" onclick="toggleReveal('lms')">${revealed.lms ? t.hide : t.show}</button>
+                <button class="icon-btn" onclick="copyText('${escapeHtml(s.lms.password).replace(/'/g, "\'")}', this)">${t.copy}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="btn-portal btn-portal-lms" href="https://lms.moe.gov.ae/" target="_blank" rel="noopener">${t.openLms}</a>
+      `
+      : `
+        <div>
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <h3>${t.lmsTitle}</h3>
+              <a href="https://lms.moe.gov.ae/" target="_blank" rel="noopener">https://lms.moe.gov.ae/</a>
+            </div>
+            <span class="plat-badge badge-lms">LMS</span>
+          </div>
+          <div class="unavailable-box">${t.notAssigned}</div>
+        </div>
+        <a class="btn-portal btn-portal-lms" href="https://lms.moe.gov.ae/" target="_blank" rel="noopener">${t.openLms}</a>
+      `;
+
+    const alefHtml = s.alef && s.alef.available
+      ? `
+        <div>
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <h3>${t.alefTitle}</h3>
+              <a href="https://sso.alefed.com/login" target="_blank" rel="noopener">https://sso.alefed.com/login</a>
+            </div>
+            <span class="plat-badge badge-alef">ALEF</span>
+          </div>
+
+          <div class="cred-field">
+            <span class="cred-label">${t.emailLbl}</span>
+            <div class="cred-row">
+              <span class="cred-val" id="alefEmailVal">${escapeHtml(s.alef.email)}</span>
+              <div class="cred-actions">
+                <button class="icon-btn" onclick="copyText('${escapeHtml(s.alef.email)}', this)">${t.copy}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-field">
+            <span class="cred-label">${t.passLbl}</span>
+            <div class="cred-row">
+              <span class="cred-val" id="alefPassVal">${revealed.alef ? escapeHtml(s.alef.password) : maskPass(s.alef.password)}</span>
+              <div class="cred-actions">
+                <button class="icon-btn" onclick="toggleReveal('alef')">${revealed.alef ? t.hide : t.show}</button>
+                <button class="icon-btn" onclick="copyText('${escapeHtml(s.alef.password).replace(/'/g, "\'")}', this)">${t.copy}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="btn-portal btn-portal-alef" href="https://sso.alefed.com/login" target="_blank" rel="noopener">${t.openAlef}</a>
+      `
+      : `
+        <div>
+          <div class="plat-header">
+            <div class="plat-title-group">
+              <h3>${t.alefTitle}</h3>
+              <a href="https://sso.alefed.com/login" target="_blank" rel="noopener">https://sso.alefed.com/login</a>
+            </div>
+            <span class="plat-badge badge-alef">ALEF</span>
+          </div>
+          <div class="unavailable-box">${t.notAssigned}</div>
+        </div>
+        <a class="btn-portal btn-portal-alef" href="https://sso.alefed.com/login" target="_blank" rel="noopener">${t.openAlef}</a>
+      `;
+
+    grid.innerHTML = `
+      <article class="plat-card lms-card">${lmsHtml}</article>
+      <article class="plat-card alef-card">${alefHtml}</article>
+    `;
+  }
+
+  function toggleReveal(plat) {
+    revealed[plat] = !revealed[plat];
+    renderCards();
+  }
+
+  async function copyText(text, btn) {
+    const t = I18N[lang];
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    const orig = btn.textContent;
+    btn.textContent = t.copied;
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('copied');
+    }, 1600);
+  }
+
+  function resetSearch() {
+    currentStudent = null;
+    document.getElementById('resultWrap').classList.remove('show');
+    document.getElementById('heroSection').style.display = '';
+    document.getElementById('searchWrap').style.display = '';
+    document.getElementById('lookupInput').value = '';
+    document.getElementById('lookupInput').focus();
+  }
+
+  function downloadPdfSlip() {
+    if (!currentStudent) return;
+    const s = currentStudent;
+    const gradeDisplay = [s.grade ? ('Grade ' + s.grade) : '', s.section].filter(Boolean).join(' - ') || '—';
+
+    const slip1 = `
+      <div class="pdf-slip">
+        <div class="pdf-slip-head">
+          <h4>Zayed Educational Complex Ragayeb Cycle 2,3</h4>
+          <p>Platform 1 — MoE Learning Management System (LMS)</p>
+        </div>
+        <div class="pdf-row"><span>Grade / Section</span><strong>${escapeHtml(gradeDisplay)}</strong></div>
+        <div class="pdf-row"><span>Student Name</span><strong>${escapeHtml(s.full_name_en)}</strong></div>
+        <div class="pdf-row"><span>LMS Portal</span><strong>https://lms.moe.gov.ae/</strong></div>
+        <div class="pdf-row"><span>Email</span><strong>${s.lms && s.lms.available ? escapeHtml(s.lms.email) : 'Not Assigned'}</strong></div>
+        <div class="pdf-row"><span>Password</span><strong>${s.lms && s.lms.available ? escapeHtml(s.lms.password) : '—'}</strong></div>
+        <div class="pdf-num">1</div>
+      </div>
+    `;
+
+    const slip2 = `
+      <div class="pdf-slip">
+        <div class="pdf-slip-head">
+          <h4>Zayed Educational Complex Ragayeb Cycle 2,3</h4>
+          <p>Platform 2 — Alef Education Platform (Alef)</p>
+        </div>
+        <div class="pdf-row"><span>Grade / Section</span><strong>${escapeHtml(gradeDisplay)}</strong></div>
+        <div class="pdf-row"><span>Student Name</span><strong>${escapeHtml(s.full_name_en)}</strong></div>
+        <div class="pdf-row"><span>Alef Portal</span><strong>https://sso.alefed.com/login</strong></div>
+        <div class="pdf-row"><span>Email</span><strong>${s.alef && s.alef.available ? escapeHtml(s.alef.email) : 'Not Assigned'}</strong></div>
+        <div class="pdf-row"><span>Password</span><strong>${s.alef && s.alef.available ? escapeHtml(s.alef.password) : '—'}</strong></div>
+        <div class="pdf-num">2</div>
+      </div>
+    `;
+
+    const pdfGrid = document.getElementById('pdfGrid');
+    pdfGrid.innerHTML = slip1 + slip2;
+
+    if (window.html2pdf) {
+      const opt = {
+        margin: 10,
+        filename: `ZEC_Credentials_${s.student_id}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+      };
+      html2pdf().set(opt).from(document.getElementById('pdfStage')).save();
+    } else {
+      window.print();
+    }
+  }
+</script>
+</body>
+</html>

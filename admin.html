@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة بيانات الدخول (Admin) | مجمع زايد التعليمي – الرقايب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<!-- SheetJS (.xlsx) and Mammoth (.docx) for client-side parsing before encrypted server upload -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy-950: #111D36;
+    --navy-800: #243D63;
+    --navy-700: #354F7D;
+    --gold-600: #87704B;
+    --gold-500: #B69B66;
+    --gold-400: #C2A571;
+    --text-dark: #18263D;
+    --text-muted: #5A6982;
+    --border-soft: #D7DFED;
+  }
+  body {
+    font-family: 'Tajawal', Arial, sans-serif;
+    color: var(--text-dark);
+    background:
+      radial-gradient(ellipse at 3% 10%, #DDE4F5 0%, transparent 48%),
+      radial-gradient(ellipse at 97% 20%, #F4E8DD 0%, transparent 38%),
+      linear-gradient(145deg, #F1F4FA, #FCFAF5);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: linear-gradient(115deg, var(--navy-950), #283F65);
+    border-bottom: 3px solid var(--gold-400);
+    box-shadow: 0 6px 22px rgba(21, 38, 67, 0.16);
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gold-400);
+  }
+  .logo-svg { width: 36px; height: 36px; }
+  .logo-calligraphy { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo-calligraphy .ar-name { font-size: 0.9rem; font-weight: 900; color: var(--navy-800); }
+  .logo-calligraphy .en-name { font-size: 0.55rem; font-weight: 700; color: var(--gold-600); text-transform: uppercase; }
+  .header-text h1 { color: #FFFFFF; font-size: 1rem; font-weight: 800; }
+  .header-text p { color: #C6D2E7; font-size: 0.76rem; }
+  .lang-btn {
+    padding: 8px 18px;
+    background: transparent;
+    border: 1.5px solid #DDC393;
+    color: #F5E7CB;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: #DDC393; color: #14243F; }
+
+  .main-wrap {
+    max-width: 1020px;
+    width: 100%;
+    margin: 28px auto 48px;
+    padding: 0 24px;
+  }
+
+  /* Login Gate Card */
+  .gate-card {
+    max-width: 520px;
+    margin: 36px auto;
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-top: 5px solid var(--navy-800);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 20px 55px rgba(24, 50, 82, 0.12);
+    text-align: center;
+  }
+  .gate-card h2 {
+    color: var(--navy-800);
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .gate-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .secret-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #C5D1E4;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    direction: ltr;
+    margin-bottom: 14px;
+  }
+  .secret-input:focus {
+    outline: none;
+    border-color: var(--gold-500);
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(115deg, #365481, #203857);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(115deg, #29446F, #162B49); }
+  .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+  .alert {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: none;
+  }
+  .alert.err { background: #FFF1F2; color: #A7192E; border: 1px solid #E8ACB4; display: block; }
+  .alert.ok { background: #E8F5E9; color: #1B6B2F; border: 1px solid #A5D6A7; display: block; }
+
+  /* Dashboard */
+  .dashboard { display: none; }
+  .dashboard.show { display: block; }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-top: 4px solid var(--gold-500);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 24px rgba(24, 50, 82, 0.06);
+  }
+  .stat-box span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-box strong {
+    font-size: 1.7rem;
+    color: var(--navy-800);
+    font-weight: 900;
+    display: block;
+    margin-top: 4px;
+  }
+  .stat-box small {
+    font-size: 0.74rem;
+    color: #6B778E;
+    display: block;
+    margin-top: 4px;
+  }
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .upload-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 35px rgba(24, 50, 82, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .upload-card.alef-up { border-top: 5px solid var(--gold-500); }
+  .upload-card.lms-up { border-top: 5px solid var(--navy-800); }
+
+  .upload-card h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--navy-800);
+    margin-bottom: 6px;
+  }
+  .upload-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .drop-zone {
+    border: 2px dashed #A9B8D1;
+    border-radius: 12px;
+    background: #F7F9FC;
+    padding: 22px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 14px;
+  }
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--gold-500);
+    background: #FCF9F1;
+  }
+  .drop-zone input { display: none; }
+  .drop-zone .dz-title {
+    font-weight: 800;
+    color: var(--navy-800);
+    font-size: 0.92rem;
+    display: block;
+  }
+  .drop-zone .dz-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .preview-pill {
+    background: #F1F4FA;
+    border: 1px solid #D1DAE9;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy-800);
+    margin-bottom: 12px;
+    display: none;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #E4EAF3;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--navy-800), var(--gold-500));
+    transition: width 0.2s;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-gold {
+    background: linear-gradient(120deg, #B69B66, #8F7343);
+    color: #FFFFFF;
+  }
+  .btn-danger-outline {
+    padding: 11px 14px;
+    border: 1.5px solid #E5A5AE;
+    background: #FFF7F8;
+    color: #A7192E;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-danger-outline:hover { background: #FFE6EA; }
+
+  .top-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .top-toolbar h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--navy-800);
+  }
+  .btn-logout {
+    padding: 8px 16px;
+    border: 1.5px solid #A9B8D1;
+    background: #FFFFFF;
+    color: var(--navy-800);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    .stats-bar, .upload-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="logo-badge">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" stroke="#243D63" stroke-width="3" fill="#F9F5EC"/>
+          <polygon points="32,9 51,20 51,44 32,55 13,44 13,20" stroke="#B69B66" stroke-width="1.8" fill="none"/>
+          <path d="M21 24H43L23 40H43" stroke="#243D63" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="16" r="2.3" fill="#B69B66"/>
+          <circle cx="32" cy="48" r="2.3" fill="#B69B66"/>
+        </svg>
+        <div class="logo-calligraphy">
+          <span class="ar-name">مجمع زايد التعليمي – الرقايب</span>
+          <span class="en-name">Zayed Educational Complex · Admin Vault</span>
+        </div>
+      </div>
+      <div class="header-text">
+        <h1 id="hTitle">لوحة إدارة وتحديث بيانات الدخول (Admin)</h1>
+        <p id="hSub">تشفير AES-256-GCM وتحديث جداول قاعدة البيانات D1</p>
+      </div>
+    </div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <!-- Admin Secret / School ID Gate -->
+  <section class="gate-card" id="gateCard">
+    <h2 id="gateTitle">تسجيل دخول المسؤول</h2>
+    <p id="gateDesc">أدخل الرمز السري للمدرسة (ADMIN_SECRET) للوصول إلى أدوات رفع وتحديث ملفات منصة ألف ومنصة LMS.</p>
+    <input
+      type="password"
+      id="secretInput"
+      class="secret-input"
+      placeholder="Enter School Admin Secret"
+      onkeydown="if(event.key==='Enter') unlockAdmin()"
+    >
+    <button class="btn-primary" id="btnUnlock" onclick="unlockAdmin()">دخول لوحة الإدارة ←</button>
+    <div class="alert" id="gateAlert"></div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <section class="dashboard" id="dashboard">
+    <div class="top-toolbar">
+      <h2 id="dashTitle">إدارة قواعد بيانات الطلبة (جدول Alef وجدول LMS)</h2>
+      <button class="btn-logout" id="btnLogout" onclick="logoutAdmin()">تسجيل الخروج</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <span id="statAlefLbl">إجمالي حسابات منصة ألف (alef_accounts)</span>
+        <strong id="statAlefNum">0</strong>
+        <small id="statAlefMeta">—</small>
+      </div>
+      <div class="stat-box">
+        <span id="statLmsLbl">إجمالي حسابات منصة LMS (lms_accounts)</span>
+        <strong id="statLmsNum">0</strong>
+        <small id="statLmsMeta">—</small>
+      </div>
+      <div class="stat-box">
+        <span id="statSecLbl">حالة التشفير والحماية</span>
+        <strong style="font-size:1.25rem;color:#1B6B2F;">AES-256-GCM</strong>
+        <small id="statSecSub">Cloudflare D1 Encrypted Storage</small>
+      </div>
+    </div>
+
+    <div class="upload-grid">
+      <!-- Card 1: Alef Excel Upload -->
+      <article class="upload-card alef-up">
+        <div>
+          <h3 id="alefCardTitle">1. تحديث جدول منصة ألف (Alef .xlsx)</h3>
+          <p id="alefCardDesc">ارفع ملف الإكسل الصادر من منصة ألف (مثل: Alef Platform - 6009-21-10-2026.xlsx). يقوم النظام تلقائياً بتصحيح صيغة الشعب وتشفير كلمات المرور.</p>
+
+          <label class="drop-zone" id="alefDrop">
+            <input type="file" id="alefFile" accept=".xlsx,.xls,.csv" onchange="handleAlefSelect(this.files)">
+            <span class="dz-title" id="alefDzTitle">اضغط لاختيار ملف Alef (.xlsx) أو اسحبه هنا</span>
+            <span class="dz-sub" id="alefDzSub">يدعم أي اسم ملف حسب التاريخ · تحديث تلقائي لجدول alef_accounts</span>
+          </label>
+
+          <div class="preview-pill" id="alefPreview"></div>
+          <div class="progress-wrap" id="alefProgWrap"><div class="progress-bar" id="alefProgBar"></div></div>
+          <div class="alert" id="alefAlert"></div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary btn-gold" id="btnSyncAlef" onclick="uploadAlef()" disabled>تشفير ورفع إلى جدول Alef</button>
+          <button class="btn-danger-outline" id="btnClearAlef" onclick="clearTable('alef')">مسح الجدول</button>
+        </div>
+      </article>
+
+      <!-- Card 2: LMS Multi-DOCX Upload -->
+      <article class="upload-card lms-up">
+        <div>
+          <h3 id="lmsCardTitle">2. تحديث جدول منصة LMS (ملفات .docx)</h3>
+          <p id="lmsCardDesc">يمكنك تحديد ورفع عدة ملفات وورد للصفوف دفعة واحدة (مثل: التاسع Grade 9.docx، العاشر Grade 10.docx). يستخرج النظام الرقم وكلمة المرور تلقائياً.</p>
+
+          <label class="drop-zone" id="lmsDrop">
+            <input type="file" id="lmsFiles" accept=".docx" multiple onchange="handleLmsSelect(this.files)">
+            <span class="dz-title" id="lmsDzTitle">اضغط لاختيار ملفات LMS (.docx) متعددة أو اسحبها هنا</span>
+            <span class="dz-sub" id="lmsDzSub">يدعم اختيار جميع ملفات الصفوف معاً · تحديث مستقل لجدول lms_accounts</span>
+          </label>
+
+          <div class="preview-pill" id="lmsPreview"></div>
+          <div class="progress-wrap" id="lmsProgWrap"><div class="progress-bar" id="lmsProgBar"></div></div>
+          <div class="alert" id="lmsAlert"></div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary" id="btnSyncLms" onclick="uploadLms()" disabled>تشفير ورفع إلى جدول LMS</button>
+          <button class="btn-danger-outline" id="btnClearLms" onclick="clearTable('lms')">مسح الجدول</button>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+  let lang = 'ar';
+  let adminSecret = '';
+  let parsedAlef = [];
+  let alefFileName = '';
+  let parsedLms = [];
+  let lmsFileNames = '';
+
+  const I18N = {
+    ar: {
+      dir: 'rtl',
+      langBtn: 'English',
+      hTitle: 'لوحة إدارة وتحديث بيانات الدخول (Admin)',
+      hSub: 'تشفير AES-256-GCM وتحديث جداول قاعدة البيانات D1',
+      gateTitle: 'تسجيل دخول المسؤول',
+      gateDesc: 'أدخل الرمز السري للمدرسة (ADMIN_SECRET) للوصول إلى أدوات رفع وتحديث ملفات منصة ألف ومنصة LMS.',
+      btnUnlock: 'دخول لوحة الإدارة ←',
+      dashTitle: 'إدارة قواعد بيانات الطلبة (جدول Alef وجدول LMS)',
+      btnLogout: 'تسجيل الخروج',
+      statAlefLbl: 'إجمالي حسابات منصة ألف (alef_accounts)',
+      statLmsLbl: 'إجمالي حسابات منصة LMS (lms_accounts)',
+      statSecLbl: 'حالة التشفير والحماية',
+      alefCardTitle: '1. تحديث جدول منصة ألف (Alef .xlsx)',
+      alefCardDesc: 'ارفع ملف الإكسل الصادر من منصة ألف (مثل: Alef Platform - 6009-21-10-2026.xlsx). يقوم النظام تلقائياً بتصحيح صيغة الشعب وتشفير كلمات المرور.',
+      alefDzTitle: 'اضغط لاختيار ملف Alef (.xlsx) أو اسحبه هنا',
+      alefDzSub: 'يدعم أي اسم ملف حسب التاريخ · تحديث تلقائي لجدول alef_accounts',
+      btnSyncAlef: 'تشفير ورفع إلى جدول Alef',
+      btnClearAlef: 'مسح الجدول',
+      lmsCardTitle: '2. تحديث جدول منصة LMS (ملفات .docx)',
+      lmsCardDesc: 'يمكنك تحديد ورفع عدة ملفات وورد للصفوف دفعة واحدة (مثل: التاسع Grade 9.docx، العاشر Grade 10.docx). يستخرج النظام الرقم وكلمة المرور تلقائياً.',
+      lmsDzTitle: 'اضغط لاختيار ملفات LMS (.docx) متعددة أو اسحبها هنا',
+      lmsDzSub: 'يدعم اختيار جميع ملفات الصفوف معاً · تحديث مستقل لجدول lms_accounts',
+      btnSyncLms: 'تشفير ورفع إلى جدول LMS',
+      btnClearLms: 'مسح الجدول',
+      errSecret: '⚠️ الرمز السري غير صحيح. يرجى التحقق والمحاولة مرة أخرى.',
+      confirmClear: 'هل أنت متأكد من مسح جميع السجلات في هذا الجدول؟',
+    },
+    en: {
+      dir: 'ltr',
+      langBtn: 'العربية',
+      hTitle: 'Admin Credentials Sync Console',
+      hSub: 'AES-256-GCM Encryption & Cloudflare D1 Dual-Table Manager',
+      gateTitle: 'Administrator Sign In',
+      gateDesc: 'Enter the School Admin Secret (ADMIN_SECRET) to unlock Alef (.xlsx) and LMS (.docx) batch importers.',
+      btnUnlock: 'Unlock Admin Console →',
+      dashTitle: 'Student Vault Database Tables (Alef & LMS)',
+      btnLogout: 'Sign Out',
+      statAlefLbl: 'Total Alef Records (alef_accounts)',
+      statLmsLbl: 'Total LMS Records (lms_accounts)',
+      statSecLbl: 'Encryption Status',
+      alefCardTitle: '1. Sync Alef Platform Table (.xlsx)',
+      alefCardDesc: 'Upload the date-stamped Alef Excel export (e.g. Alef Platform - 6009-21-10-2026.xlsx). Section dates are auto-normalized and passwords encrypted.',
+      alefDzTitle: 'Click to select Alef (.xlsx) file or drag & drop here',
+      alefDzSub: 'Supports any date-stamped filename · Upserts alef_accounts table',
+      btnSyncAlef: 'Encrypt & Upload to Alef Table',
+      btnClearAlef: 'Clear Table',
+      lmsCardTitle: '2. Sync MoE LMS Table (Multi .docx)',
+      lmsCardDesc: 'Select and upload multiple grade-wise Word files at once (e.g. Grade 9.docx, Grade 10.docx). Student IDs and passwords are extracted automatically.',
+      lmsDzTitle: 'Click to select multiple LMS (.docx) files or drag & drop',
+      lmsDzSub: 'Batch multi-grade upload · Upserts lms_accounts table independently',
+      btnSyncLms: 'Encrypt & Upload to LMS Table',
+      btnClearLms: 'Clear Table',
+      errSecret: '⚠️ Invalid Admin Secret. Please check and try again.',
+      confirmClear: 'Are you sure you want to delete all records in this table?',
+    }
+  };
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    Object.keys(t).forEach(k => {
+      const el = document.getElementById(k);
+      if (el) el.textContent = t[k];
+    });
+  }
+
+  async function unlockAdmin() {
+    const input = document.getElementById('secretInput').value.trim();
+    const alertBox = document.getElementById('gateAlert');
+    alertBox.className = 'alert';
+    if (!input) return;
+
+    const btn = document.getElementById('btnUnlock');
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('/api/admin/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminSecret: input })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        alertBox.textContent = I18N[lang].errSecret;
+        alertBox.className = 'alert err';
+        return;
+      }
+      adminSecret = input;
+      document.getElementById('gateCard').style.display = 'none';
+      document.getElementById('dashboard').classList.add('show');
+      updateStats(data.stats);
+    } catch (e) {
+      alertBox.textContent = 'Connection error: ' + e.message;
+      alertBox.className = 'alert err';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function logoutAdmin() {
+    adminSecret = '';
+    document.getElementById('secretInput').value = '';
+    document.getElementById('dashboard').classList.remove('show');
+    document.getElementById('gateCard').style.display = '';
+  }
+
+  async function refreshStats() {
+    const res = await fetch('/api/admin/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ adminSecret })
+    });
+    const data = await res.json();
+    if (data.ok) updateStats(data.stats);
+  }
+
+  function updateStats(stats) {
+    document.getElementById('statAlefNum').textContent = (stats.alef_total || 0).toLocaleString();
+    document.getElementById('statLmsNum').textContent = (stats.lms_total || 0).toLocaleString();
+    const alefMeta = (stats.meta || []).find(m => m.platform === 'alef');
+    const lmsMeta = (stats.meta || []).find(m => m.platform === 'lms');
+    document.getElementById('statAlefMeta').textContent = alefMeta
+      ? `${alefMeta.last_file} (${new Date(alefMeta.updated_at).toLocaleDateString()})`
+      : 'No file synced yet';
+    document.getElementById('statLmsMeta').textContent = lmsMeta
+      ? `${lmsMeta.last_file} (${new Date(lmsMeta.updated_at).toLocaleDateString()})`
+      : 'No file synced yet';
+  }
+
+  // Fix Excel auto-converted date sections like 5/6 -> 2026-05-06 back into "5/6"
+  function normalizeSection(val, grade) {
+    if (val === null || val === undefined) return '';
+    if (val instanceof Date && !isNaN(val)) {
+      const m = val.getMonth() + 1;
+      const d = val.getDate();
+      return `${m}/${d}`;
+    }
+    const str = String(val).trim();
+    const isoMatch = str.match(/^20\d{2}-0?(\d{1,2})-0?(\d{1,2})/);
+    if (isoMatch) {
+      return `${isoMatch[1]}/${isoMatch[2]}`;
+    }
+    return str;
+  }
+
+  // Parse Alef .xlsx in browser via SheetJS
+  async function handleAlefSelect(files) {
+    if (!files || !files.length) return;
+    const file = files[0];
+    alefFileName = file.name;
+    const prev = document.getElementById('alefPreview');
+    const alertBox = document.getElementById('alefAlert');
+    alertBox.className = 'alert';
+
+    try {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array', cellDates: true });
+      const firstSheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+      parsedAlef = [];
+      for (const r of rows) {
+        const sid = String(r.StudentId || r.student_id || '').replace(/\D/g, '');
+        const email = String(r.Email || r.email || '').trim().toLowerCase();
+        const password = String(r.Password || r.password || '').trim();
+        const fullName = [r.FirstName_EN, r.MiddleName_EN, r.LastName_EN]
+          .map(x => String(x || '').trim())
+          .filter(Boolean)
+          .join(' ');
+        const grade = String(r.Grade || '').trim();
+        const section = normalizeSection(r.SectionName, grade);
+
+        if (sid && email && password) {
+          parsedAlef.push({
+            student_id: sid,
+            full_name_en: fullName || sid,
+            grade,
+            section_name: section,
+            alef_email: email,
+            password
+          });
+        }
+      }
+
+      prev.style.display = 'block';
+      prev.textContent = `✓ ${file.name} — Ready: ${parsedAlef.length} valid student records`;
+      document.getElementById('btnSyncAlef').disabled = parsedAlef.length === 0;
+    } catch (err) {
+      alertBox.textContent = 'Excel parse error: ' + err.message;
+      alertBox.className = 'alert err';
+    }
+  }
+
+  // Parse multiple LMS .docx files via Mammoth.js
+  async function handleLmsSelect(files) {
+    if (!files || !files.length) return;
+    const prev = document.getElementById('lmsPreview');
+    const alertBox = document.getElementById('lmsAlert');
+    alertBox.className = 'alert';
+    parsedLms = [];
+    const names = [];
+
+    try {
+      for (const file of files) {
+        names.push(file.name);
+        const buf = await file.arrayBuffer();
+        const result = await mammoth.extractRawText({ arrayBuffer: buf });
+        const lines = result.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+        let currentSection = '';
+        // Pattern: Full Name (stum2016023401@moe.sch.ae) : password
+        const lineRegex = /^(.+?)\s*\(\s*(stum(\d+)@[^)\s]+)\s*\)\s*:\s*(\S+)$/i;
+
+        for (const line of lines) {
+          const m = line.match(lineRegex);
+          if (m) {
+            const fullName = m[1].trim();
+            const lmsEmail = m[2].trim().toLowerCase();
+            const studentId = m[3].trim();
+            const password = m[4].trim();
+            parsedLms.push({
+              student_id: studentId,
+              full_name_en: fullName,
+              grade_section: currentSection,
+              lms_email: lmsEmail,
+              password
+            });
+          } else if (line.length <= 35 && !line.includes('@')) {
+            // Section header line like "9عام1" or "12Adv2"
+            currentSection = line;
+          }
+        }
+      }
+
+      lmsFileNames = names.length === 1 ? names[0] : `${names.length} DOCX files (${names.slice(0, 2).join(', ')}...)`;
+      prev.style.display = 'block';
+      prev.textContent = `✓ ${names.length} file(s) — Ready: ${parsedLms.length} valid LMS records`;
+      document.getElementById('btnSyncLms').disabled = parsedLms.length === 0;
+    } catch (err) {
+      alertBox.textContent = 'DOCX parse error: ' + err.message;
+      alertBox.className = 'alert err';
+    }
+  }
+
+  async function batchUpload(platform, records, fileName, progWrapId, progBarId, alertId, btnId) {
+    const progWrap = document.getElementById(progWrapId);
+    const progBar = document.getElementById(progBarId);
+    const alertBox = document.getElementById(alertId);
+    const btn = document.getElementById(btnId);
+
+    btn.disabled = true;
+    alertBox.className = 'alert';
+    progWrap.style.display = 'block';
+    progBar.style.width = '5%';
+
+    const CHUNK_SIZE = 100; // Fits cleanly inside Cloudflare D1 batch limits
+    try {
+      for (let i = 0; i < records.length; i += CHUNK_SIZE) {
+        const chunk = records.slice(i, i + CHUNK_SIZE);
+        const isFinalChunk = i + CHUNK_SIZE >= records.length;
+
+        const res = await fetch('/api/admin/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            adminSecret,
+            platform,
+            records: chunk,
+            fileName,
+            isFinalChunk,
+            totalUploaded: records.length
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Upload failed');
+        }
+        const pct = Math.min(100, Math.round(((i + chunk.length) / records.length) * 100));
+        progBar.style.width = pct + '%';
+      }
+
+      alertBox.textContent = `✓ Successfully encrypted & synced ${records.length} records to ${platform.toUpperCase()} table.`;
+      alertBox.className = 'alert ok';
+      await refreshStats();
+    } catch (err) {
+      alertBox.textContent = '⚠️ Error: ' + err.message;
+      alertBox.className = 'alert err';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function uploadAlef() {
+    if (!parsedAlef.length) return;
+    batchUpload('alef', parsedAlef, alefFileName, 'alefProgWrap', 'alefProgBar', 'alefAlert', 'btnSyncAlef');
+  }
+
+  function uploadLms() {
+    if (!parsedLms.length) return;
+    batchUpload('lms', parsedLms, lmsFileNames, 'lmsProgWrap', 'lmsProgBar', 'lmsAlert', 'btnSyncLms');
+  }
+
+  async function clearTable(platform) {
+    if (!confirm(I18N[lang].confirmClear)) return;
+    const alertBox = document.getElementById(platform === 'alef' ? 'alefAlert' : 'lmsAlert');
+    try {
+      const res = await fetch('/api/admin/clear', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminSecret, platform })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed');
+      alertBox.textContent = `✓ Cleared ${platform.toUpperCase()} table.`;
+      alertBox.className = 'alert ok';
+      await refreshStats();
+    } catch (err) {
+      alertBox.textContent = '⚠️ ' + err.message;
+      alertBox.className = 'alert err';
+    }
+  }
+
+  // Drag-and-drop visual support
+  ['alefDrop', 'lmsDrop'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+    el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+    el.addEventListener('drop', e => {
+      e.preventDefault();
+      el.classList.remove('dragover');
+      if (id === 'alefDrop') handleAlefSelect(e.dataTransfer.files);
+      else handleLmsSelect(e.dataTransfer.files);
+    });
+  });
+</script>
+</body>
+</html>
